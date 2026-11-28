@@ -4,12 +4,23 @@
  */
 package ec.edu.ups.bustosm_uzhcar_pedidos.vista;
 
+import ec.edu.ups.bustosm_uzhcar_pedidos.controlador.PedidosControlador;
+import java.util.List;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
+import javax.swing.JLabel;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author User
  */
 public class VistaPrincipal extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VistaPrincipal.class.getName());
 
     /**
@@ -17,6 +28,113 @@ public class VistaPrincipal extends javax.swing.JFrame {
      */
     public VistaPrincipal() {
         initComponents();
+        setLocationRelativeTo(null);
+        configurarTablas();
+        
+    }
+    
+    private void configurarTablas(){
+        JTable[] tablas = {tblCliente, tblBodega, tblRepartidor};
+        for (JTable t : tablas) {
+            DefaultTableModel modelo = new DefaultTableModel(new Object[]{""}, 0) {
+                @Override
+                public boolean isCellEditable(int row, int column) {
+                    return false;
+                }
+            };
+            t.setModel(modelo);
+            t.getTableHeader().setReorderingAllowed(false);
+            t.getTableHeader().setDefaultRenderer(new javax.swing.table.DefaultTableCellRenderer() {
+                @Override
+                public java.awt.Component getTableCellRendererComponent(JTable tabla, Object valor,
+                        boolean sel, boolean foco, int fila, int col) {
+                    super.getTableCellRendererComponent(tabla, valor, sel, foco, fila, col);
+                    setOpaque(true);
+                    setBackground(new java.awt.Color(60, 44, 30));
+                    setForeground(new java.awt.Color(255, 250, 225));
+                    setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 12));
+                    setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+                    return this;
+                }
+            });
+        }
+    }
+    
+    public void setNombres(String cliente, String bodega, String repartidor) {
+        cbxCliente.setText(cliente);
+        cbxBodega.setText(bodega);
+        cbxRepartidor.setText(repartidor);
+        ((DefaultTableModel) tblCliente.getModel()).setColumnIdentifiers(new Object[]{cliente});
+        ((DefaultTableModel) tblBodega.getModel()).setColumnIdentifiers(new Object[]{bodega});
+        ((DefaultTableModel) tblRepartidor.getModel()).setColumnIdentifiers(new Object[]{repartidor});
+    }
+    
+    public void cargarHistorial(JTable tabla, List<String> avisos) {
+        DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
+        modelo.setRowCount(0);
+        for (String aviso : avisos) {
+            modelo.addRow(new Object[]{aviso});
+        }
+    }
+    
+    public void cargarPedidos(List<String> codigos) {
+        cmbSeleccionar.setModel(new DefaultComboBoxModel<>(codigos.toArray(new String[0])));
+    }
+    
+    public void cargarEstados(String[] estados) {
+        cmbNuevoEstado.setModel(new DefaultComboBoxModel<>(estados));
+    }
+
+    public JButton getBtnActualizarPedido() {
+        return btnActualizarPedido;
+    }
+
+    public JCheckBox getCbxBodega() {
+        return cbxBodega;
+    }
+
+    public JCheckBox getCbxCliente() {
+        return cbxCliente;
+    }
+
+    public JCheckBox getCbxRepartidor() {
+        return cbxRepartidor;
+    }
+
+    public JComboBox<String> getCmbNuevoEstado() {
+        return cmbNuevoEstado;
+    }
+
+    public JComboBox<String> getCmbSeleccionar() {
+        return cmbSeleccionar;
+    }
+
+    public JLabel getLblEstadoActual() {
+        return lblEstadoActual;
+    }
+
+    public JLabel getLblNuevoEstado() {
+        return lblNuevoEstado;
+    }
+
+    public JLabel getLblSeleccionar() {
+        return lblSeleccionar;
+    }
+
+    public JTable getTblBodega() {
+        return tblBodega;
+    }
+
+    public JTable getTblCliente() {
+        return tblCliente;
+    }
+
+    public JTable getTblRepartidor() {
+        return tblRepartidor;
+    }
+
+    public JTextField getTxtEstadoActual() {
+        return txtEstadoActual;
     }
 
     /**
@@ -35,7 +153,7 @@ public class VistaPrincipal extends javax.swing.JFrame {
         txtEstadoActual = new javax.swing.JTextField();
         lblSeleccionar = new javax.swing.JLabel();
         cmbNuevoEstado = new javax.swing.JComboBox<>();
-        jButton1 = new javax.swing.JButton();
+        btnActualizarPedido = new javax.swing.JButton();
         PnlSuscripciones = new javax.swing.JPanel();
         cbxCliente = new javax.swing.JCheckBox();
         cbxBodega = new javax.swing.JCheckBox();
@@ -51,42 +169,68 @@ public class VistaPrincipal extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        jPanel1.setBackground(new java.awt.Color(51, 51, 51));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblNuevoEstado.setFont(new java.awt.Font("SimSun", 1, 12)); // NOI18N
+        lblNuevoEstado.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
+        lblNuevoEstado.setForeground(new java.awt.Color(190, 125, 90));
         lblNuevoEstado.setText("Nuevo Estado");
-        jPanel1.add(lblNuevoEstado, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 160, 90, 20));
+        jPanel1.add(lblNuevoEstado, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 160, 100, 30));
 
+        cmbSeleccionar.setBackground(new java.awt.Color(255, 255, 250));
+        cmbSeleccionar.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        cmbSeleccionar.setForeground(new java.awt.Color(20, 20, 0));
         cmbSeleccionar.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        jPanel1.add(cmbSeleccionar, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 70, 140, -1));
+        jPanel1.add(cmbSeleccionar, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 70, 150, -1));
 
-        lblEstadoActual.setFont(new java.awt.Font("SimSun", 1, 12)); // NOI18N
+        lblEstadoActual.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
+        lblEstadoActual.setForeground(new java.awt.Color(190, 125, 90));
         lblEstadoActual.setText("Estado Actual");
-        jPanel1.add(lblEstadoActual, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 70, 100, 20));
+        jPanel1.add(lblEstadoActual, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 70, 110, 30));
 
-        txtEstadoActual.setText("jTextField1");
+        txtEstadoActual.setEditable(false);
+        txtEstadoActual.setBackground(new java.awt.Color(255, 255, 250));
+        txtEstadoActual.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtEstadoActual.setForeground(new java.awt.Color(20, 20, 0));
+        txtEstadoActual.setEnabled(false);
         txtEstadoActual.addActionListener(this::txtEstadoActualActionPerformed);
-        jPanel1.add(txtEstadoActual, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 70, 160, -1));
+        jPanel1.add(txtEstadoActual, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 70, 160, -1));
 
-        lblSeleccionar.setFont(new java.awt.Font("SimSun", 1, 12)); // NOI18N
+        lblSeleccionar.setFont(new java.awt.Font("SimSun", 1, 14)); // NOI18N
+        lblSeleccionar.setForeground(new java.awt.Color(190, 125, 90));
         lblSeleccionar.setText("Seleccionar Pedido");
-        jPanel1.add(lblSeleccionar, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 70, 130, 20));
+        jPanel1.add(lblSeleccionar, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 70, 150, 30));
 
+        cmbNuevoEstado.setBackground(new java.awt.Color(255, 255, 250));
+        cmbNuevoEstado.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        cmbNuevoEstado.setForeground(new java.awt.Color(20, 20, 0));
         cmbNuevoEstado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        jPanel1.add(cmbNuevoEstado, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 160, 160, -1));
+        jPanel1.add(cmbNuevoEstado, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 160, 170, -1));
 
-        jButton1.setFont(new java.awt.Font("Serif", 3, 12)); // NOI18N
-        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/actualizar-flecha.png"))); // NOI18N
-        jButton1.setText("Actualizar Pedido");
-        jButton1.setActionCommand("btnActualizarPedido");
-        jPanel1.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 160, -1, -1));
+        btnActualizarPedido.setBackground(new java.awt.Color(175, 105, 48));
+        btnActualizarPedido.setFont(new java.awt.Font("Serif", 3, 13)); // NOI18N
+        btnActualizarPedido.setForeground(new java.awt.Color(255, 250, 235));
+        btnActualizarPedido.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/actualizar-flecha.png"))); // NOI18N
+        btnActualizarPedido.setText("Actualizar Pedido");
+        btnActualizarPedido.setActionCommand("btnActualizarPedido");
+        jPanel1.add(btnActualizarPedido, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 160, -1, -1));
 
-        PnlSuscripciones.setBorder(javax.swing.BorderFactory.createTitledBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED), "Suscripciones del Pedido", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Serif", 3, 14))); // NOI18N
+        PnlSuscripciones.setBackground(new java.awt.Color(51, 51, 51));
+        PnlSuscripciones.setBorder(javax.swing.BorderFactory.createTitledBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED), "Suscripciones del Pedido", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Serif", 3, 14), new java.awt.Color(190, 125, 90))); // NOI18N
 
+        cbxCliente.setBackground(new java.awt.Color(51, 51, 51));
+        cbxCliente.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        cbxCliente.setForeground(new java.awt.Color(255, 255, 250));
         cbxCliente.setText("Cliente ");
 
+        cbxBodega.setBackground(new java.awt.Color(51, 51, 51));
+        cbxBodega.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        cbxBodega.setForeground(new java.awt.Color(255, 255, 250));
         cbxBodega.setText("Bodega");
 
+        cbxRepartidor.setBackground(new java.awt.Color(51, 51, 51));
+        cbxRepartidor.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        cbxRepartidor.setForeground(new java.awt.Color(255, 255, 250));
         cbxRepartidor.setText("Repartidor");
 
         javax.swing.GroupLayout PnlSuscripcionesLayout = new javax.swing.GroupLayout(PnlSuscripciones);
@@ -94,13 +238,13 @@ public class VistaPrincipal extends javax.swing.JFrame {
         PnlSuscripcionesLayout.setHorizontalGroup(
             PnlSuscripcionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PnlSuscripcionesLayout.createSequentialGroup()
-                .addGap(67, 67, 67)
+                .addGap(61, 61, 61)
                 .addComponent(cbxCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 125, Short.MAX_VALUE)
-                .addComponent(cbxBodega, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(123, 123, 123)
-                .addComponent(cbxRepartidor, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(79, 79, 79))
+                .addGap(119, 119, 119)
+                .addComponent(cbxBodega, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 128, Short.MAX_VALUE)
+                .addComponent(cbxRepartidor)
+                .addGap(95, 95, 95))
         );
         PnlSuscripcionesLayout.setVerticalGroup(
             PnlSuscripcionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -110,13 +254,18 @@ public class VistaPrincipal extends javax.swing.JFrame {
                     .addComponent(cbxCliente)
                     .addComponent(cbxBodega)
                     .addComponent(cbxRepartidor))
-                .addContainerGap(16, Short.MAX_VALUE))
+                .addContainerGap(12, Short.MAX_VALUE))
         );
 
         jPanel1.add(PnlSuscripciones, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 220, 700, 70));
 
-        PnlHistorial.setBorder(javax.swing.BorderFactory.createTitledBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED), "Historial de notificaciones", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Serif", 3, 14))); // NOI18N
+        PnlHistorial.setBackground(new java.awt.Color(51, 51, 51));
+        PnlHistorial.setBorder(javax.swing.BorderFactory.createTitledBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED), "Historial de notificaciones", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Serif", 3, 14), new java.awt.Color(190, 125, 90))); // NOI18N
 
+        jScrollPane1.setBackground(new java.awt.Color(51, 51, 51));
+
+        tblBodega.setBackground(new java.awt.Color(255, 249, 213));
+        tblBodega.setForeground(new java.awt.Color(20, 20, 0));
         tblBodega.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null}
@@ -125,8 +274,15 @@ public class VistaPrincipal extends javax.swing.JFrame {
                 "Bodega"
             }
         ));
+        tblBodega.setFillsViewportHeight(true);
+        tblBodega.setGridColor(new java.awt.Color(225, 215, 170));
+        tblBodega.setSelectionBackground(new java.awt.Color(230, 200, 140));
         jScrollPane1.setViewportView(tblBodega);
 
+        jScrollPane2.setBackground(new java.awt.Color(51, 51, 51));
+
+        tblCliente.setBackground(new java.awt.Color(255, 249, 213));
+        tblCliente.setForeground(new java.awt.Color(20, 20, 0));
         tblCliente.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null}
@@ -136,8 +292,15 @@ public class VistaPrincipal extends javax.swing.JFrame {
             }
         ));
         tblCliente.setToolTipText("");
+        tblCliente.setFillsViewportHeight(true);
+        tblCliente.setGridColor(new java.awt.Color(225, 215, 170));
+        tblCliente.setSelectionBackground(new java.awt.Color(230, 200, 140));
         jScrollPane2.setViewportView(tblCliente);
 
+        jScrollPane3.setBackground(new java.awt.Color(51, 51, 51));
+
+        tblRepartidor.setBackground(new java.awt.Color(255, 249, 213));
+        tblRepartidor.setForeground(new java.awt.Color(20, 20, 0));
         tblRepartidor.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null}
@@ -146,6 +309,9 @@ public class VistaPrincipal extends javax.swing.JFrame {
                 "Repartidor"
             }
         ));
+        tblRepartidor.setFillsViewportHeight(true);
+        tblRepartidor.setGridColor(new java.awt.Color(225, 215, 170));
+        tblRepartidor.setSelectionBackground(new java.awt.Color(230, 200, 140));
         jScrollPane3.setViewportView(tblRepartidor);
 
         javax.swing.GroupLayout PnlHistorialLayout = new javax.swing.GroupLayout(PnlHistorial);
@@ -175,8 +341,9 @@ public class VistaPrincipal extends javax.swing.JFrame {
         jPanel1.add(PnlHistorial, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 300, -1, 220));
 
         jLabel1.setFont(new java.awt.Font("Bell MT", 3, 18)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 250, 235));
         jLabel1.setText("CONTROL DE PEDIDOS");
-        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 30, 220, -1));
+        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 30, 220, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -205,6 +372,7 @@ public class VistaPrincipal extends javax.swing.JFrame {
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
          */
+        
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
                 if ("Nimbus".equals(info.getName())) {
@@ -216,20 +384,24 @@ public class VistaPrincipal extends javax.swing.JFrame {
             logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
         //</editor-fold>
-
+        
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new VistaPrincipal().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> {
+            VistaPrincipal vista = new VistaPrincipal();
+            new PedidosControlador(vista);
+            vista.setVisible(true);
+        });
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel PnlHistorial;
     private javax.swing.JPanel PnlSuscripciones;
+    private javax.swing.JButton btnActualizarPedido;
     private javax.swing.JCheckBox cbxBodega;
     private javax.swing.JCheckBox cbxCliente;
     private javax.swing.JCheckBox cbxRepartidor;
     private javax.swing.JComboBox<String> cmbNuevoEstado;
     private javax.swing.JComboBox<String> cmbSeleccionar;
-    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;

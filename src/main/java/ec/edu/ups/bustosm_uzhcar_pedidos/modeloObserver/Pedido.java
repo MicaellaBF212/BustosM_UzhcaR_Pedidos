@@ -13,6 +13,7 @@ import java.util.List;
  */
 public class Pedido implements Sujeto{
     
+    public static final String[] ESTADOS = {"Recibido", "En preparación", "En camino", "Entregado"};
     private String codigo;
     private String estadoActual;
     private List<Observer> listaObservadores;
